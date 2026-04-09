@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SpendSight — Acceso</title>
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/components.css">
+<link rel="stylesheet" href="../css/auth.css">
+</head>
+<body>
+
+<!-- Background blobs -->
+<div class="bg-blobs">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+</div>
+<div class="noise-overlay"></div>
+
+<!-- Auth -->
+<div class="auth-body">
+  <div class="auth-wrap">
+    <div class="auth-card">
+
+      <!-- Logo -->
+      <div class="auth-logo">
+        <div class="auth-logo-icon">SS</div>
+        <span class="auth-logo-text">SpendSight</span>
+      </div>
+
+      <!-- Tabs -->
+      <div class="auth-tabs">
+        <button class="auth-tab active" onclick="switchTab('login')">Iniciar sesion</button>
+        <button class="auth-tab" onclick="switchTab('registro')">Crear cuenta</button>
+      </div>
+
+      <!-- ══ LOGIN ══ -->
+      <div class="auth-form active" id="form-login">
+        <div class="auth-form-title">Bienvenido de nuevo</div>
+        <div class="auth-form-sub">Ingresa tus datos para continuar.</div>
+
+        <div class="form-alert form-alert-error" id="login-error"></div>
+
+        <div class="form-group">
+          <label class="form-label">Correo electronico</label>
+          <div class="input-icon-wrap">
+            <span class="input-icon">
+              <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+            </span>
+            <input class="form-input" id="l-email" type="email" placeholder="correo@ejemplo.com" autocomplete="email">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Contrasena</label>
+          <div class="input-icon-wrap">
+            <span class="input-icon">
+              <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </span>
+            <input class="form-input" id="l-pass" type="password" placeholder="••••••••" autocomplete="current-password">
+          </div>
+        </div>
+
+        <button class="btn-auth" onclick="doLogin()">Entrar</button>
+
+        <div class="auth-divider">o ingresa como demo</div>
+        <button class="btn-auth btn-auth-ghost" onclick="loginDemo()">Acceso demo</button>
+
+        <div class="auth-hint">
+          Sin cuenta? <span onclick="switchTab('registro')">Registrate gratis</span>
+        </div>
+      </div>
+
+      <!-- ══ REGISTRO ══ -->
+      <div class="auth-form" id="form-registro">
+        <div class="auth-form-title">Crea tu cuenta</div>
+        <div class="auth-form-sub">Empieza a controlar tus gastos hoy.</div>
+
+        <div class="form-alert form-alert-error"   id="reg-error"></div>
+        <div class="form-alert form-alert-success"  id="reg-ok"></div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Nombres</label>
+            <input class="form-input" id="r-nombres" type="text" placeholder="Sebastian">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Apellidos</label>
+            <input class="form-input" id="r-apellidos" type="text" placeholder="Gomez">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Correo electronico</label>
+          <div class="input-icon-wrap">
+            <span class="input-icon">
+              <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+            </span>
+            <input class="form-input" id="r-email" type="email" placeholder="correo@ejemplo.com">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Contrasena</label>
+          <div class="input-icon-wrap">
+            <span class="input-icon">
+              <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </span>
+            <input class="form-input" id="r-pass" type="password" placeholder="Minimo 6 caracteres">
+          </div>
+          <div class="pass-strength-track"><div class="pass-strength-bar" id="r-bar"></div></div>
+          <div class="pass-strength-label" id="r-bar-lbl"></div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Confirmar contrasena</label>
+          <div class="input-icon-wrap">
+            <span class="input-icon">
+              <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </span>
+            <input class="form-input" id="r-pass2" type="password" placeholder="Repite tu contrasena">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Inicial de avatar</label>
+          <div class="avatar-row" id="avatar-row"></div>
+          <input type="hidden" id="r-avatar" value="A">
+        </div>
+
+        <button class="btn-auth" onclick="doRegister()">Crear cuenta</button>
+
+        <div class="auth-hint">
+          Ya tienes cuenta? <span onclick="switchTab('login')">Inicia sesion</span>
+        </div>
+      </div>
+
+    </div><!-- /auth-card -->
+  </div><!-- /auth-wrap -->
+</div><!-- /auth-body -->
+
+<div class="toast-container" id="toasts"></div>
+
+<!-- Scripts (storage first, then auth) -->
+<script src="../js/storage.js"></script>
+<script src="../js/utils.js"></script>
+<script src="../js/auth.js"></script>
+
+</body>
+</html>
